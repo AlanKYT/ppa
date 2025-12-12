@@ -1,0 +1,1631 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Comunicación Efectiva - Material Educativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3a0ca3;
+      --accent: #f72585;
+      --success: #4cc9f0;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --border-radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .screen {
+      background: white;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 40px;
+      margin-bottom: 30px;
+      position: relative;
+      animation: fadeIn 0.5s ease-out;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen-header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid rgba(67, 97, 238, 0.1);
+      position: relative;
+    }
+
+    .screen-header::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      border-radius: 2px;
+    }
+
+    .screen-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .screen-subtitle {
+      font-size: 1.1rem;
+      color: var(--gray);
+      font-weight: 400;
+    }
+
+    .content-box {
+      background: var(--light);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 25px;
+      border-left: 5px solid var(--primary);
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .content-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .content-box.image-box {
+      border-left-color: var(--success);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .content-box.example-box {
+      border-left-color: var(--accent);
+      background: linear-gradient(135deg, #fff5f9 0%, #fff 100%);
+    }
+
+    .box-label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .box-content {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--dark);
+    }
+
+    /* ============================================= */
+    /* AJUSTE PERFECTO PARA IMÁGENES JPG DE CUALQUIER TAMAÑO */
+    /* ============================================= */
+    
+    .image-container {
+      width: 100%;
+      height: 320px; /* Altura fija para todas las imágenes */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 12px;
+      margin: 25px 0;
+      overflow: hidden;
+      border: 2px solid #e9ecef;
+      transition: var(--transition);
+    }
+
+    .image-container:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(67, 97, 238, 0.15);
+    }
+
+    .image-container img {
+      max-width: 95%; /* Se adapta al ancho del contenedor */
+      max-height: 95%; /* Se adapta a la altura del contenedor */
+      width: auto; /* Mantiene proporción original */
+      height: auto; /* Mantiene proporción original */
+      object-fit: contain; /* Muestra imagen completa SIN recortar */
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .image-caption {
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      font-style: italic;
+      padding: 0 20px;
+    }
+
+    /* Para imágenes más pequeñas */
+    .image-container img.small {
+      max-width: 70%;
+      max-height: 70%;
+    }
+
+    /* Para imágenes más grandes */
+    .image-container img.large {
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    /* Para móviles */
+    @media (max-width: 768px) {
+      .image-container {
+        height: 220px; /* Menor altura en móviles */
+      }
+      
+      .image-container img {
+        max-width: 90%;
+        max-height: 90%;
+      }
+    }
+    /* ============================================= */
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .topic-card {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topic-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+    }
+
+    .topic-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 30px rgba(67, 97, 238, 0.15);
+    }
+
+    .topic-number {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 50%;
+      line-height: 40px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+
+    .topic-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .topic-desc {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+    }
+
+    .nav-btn.secondary {
+      background: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .nav-btn.secondary:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin: 40px 0;
+    }
+
+    .activity-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .activity-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--success);
+      box-shadow: 0 10px 25px rgba(76, 201, 240, 0.2);
+    }
+
+    .activity-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+
+    .activity-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .activity-desc {
+      font-size: 0.95rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    .progress-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border-radius: 50px;
+      padding: 10px 20px;
+      box-shadow: var(--shadow);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .progress-bar {
+      width: 100px;
+      height: 6px;
+      background: #e9ecef;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--success), var(--primary));
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    .reflection-box {
+      background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+      border: 2px dashed var(--primary);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      margin: 40px 0;
+      text-align: center;
+    }
+
+    .reflection-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .reflection-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--dark);
+      margin-bottom: 30px;
+    }
+
+    .reflection-prompt {
+      font-style: italic;
+      color: var(--gray);
+      border-left: 3px solid var(--accent);
+      padding-left: 15px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .screen {
+        padding: 25px;
+      }
+      
+      .screen-title {
+        font-size: 2rem;
+      }
+      
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .activities-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .navigation {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .progress-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+        justify-content: center;
+      }
+    }
+
+    .question {
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      margin: 20px 0;
+      border-left: 4px solid var(--primary);
+    }
+
+    .option {
+      display: block;
+      padding: 15px;
+      margin: 10px 0;
+      background: var(--light);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: #e3f2fd;
+    }
+
+    .option.selected {
+      border-color: var(--success);
+      background: #e8f5e9;
+    }
+
+    .feedback {
+      padding: 15px;
+      border-radius: 8px;
+      margin: 20px 0;
+      display: none;
+    }
+
+    .feedback.correct {
+      background: #e8f5e9;
+      border-left: 4px solid #4caf50;
+    }
+
+    .feedback.incorrect {
+      background: #ffebee;
+      border-left: 4px solid #f44336;
+    }
+
+    .draggable-item {
+      padding: 15px;
+      margin: 10px 0;
+      background: white;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      cursor: grab;
+      user-select: none;
+      transition: var(--transition);
+    }
+
+    .draggable-item:active {
+      cursor: grabbing;
+      transform: scale(1.02);
+    }
+
+    .drop-zone {
+      min-height: 100px;
+      border: 3px dashed #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      transition: var(--transition);
+    }
+
+    .drop-zone.active {
+      border-color: var(--success);
+      background: #f0fff4;
+    }
+    
+    .matching-container {
+      display: flex;
+      gap: 30px;
+      margin: 30px 0;
+    }
+    
+    .matching-left, .matching-right {
+      flex: 1;
+    }
+    
+    .match-item {
+      padding: 15px;
+      margin: 10px 0;
+      background: white;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      cursor: grab;
+      user-select: none;
+    }
+    
+    .match-target {
+      padding: 15px;
+      margin: 10px 0;
+      background: var(--light);
+      border: 2px dashed var(--gray);
+      border-radius: 8px;
+      min-height: 60px;
+    }
+    
+    .match-target.dropped {
+      border: 2px solid var(--success);
+      background: #e8f5e9;
+    }
+    
+    .true-false-container {
+      display: flex;
+      gap: 20px;
+      margin: 30px 0;
+    }
+    
+    .true-false-btn {
+      flex: 1;
+      padding: 25px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: 3px solid transparent;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .true-btn {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    
+    .true-btn.selected {
+      background: #4caf50;
+      color: white;
+      border-color: #2e7d32;
+    }
+    
+    .false-btn {
+      background: #ffebee;
+      color: #c62828;
+    }
+    
+    .false-btn.selected {
+      background: #f44336;
+      color: white;
+      border-color: #c62828;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Progress indicator -->
+    <div class="progress-container">
+      <div class="progress-text">Progreso</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: INICIO -->
+    <div class="screen active" id="screen-1">
+      <div class="screen-header">
+        <h1 class="screen-title">Comunicación Efectiva</h1>
+        <p class="screen-subtitle">Explora los fundamentos de la comunicación interpersonal</p>
+      </div>
+      
+      <!-- IMAGEN PARA PANTALLA 1 -->
+      <div class="image-container">
+        <img src="imagenes/inicio.jpg" alt="Personas comunicándose efectivamente">
+      </div>
+      <p class="image-caption">La comunicación es fundamental en las relaciones humanas</p>
+      
+      <div class="content-box">
+        <div class="box-label">Introducción</div>
+        <div class="box-content">
+          La comunicación es el proceso mediante el cual intercambiamos información, ideas, emociones y significados. 
+          Este material te guiará a través de los elementos esenciales que componen todo acto comunicativo.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <div></div>
+        <button class="nav-btn" onclick="goto(2)">
+          Comenzar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: QUE ES LA COMUNICACION -->
+    <div class="screen" id="screen-2">
+      <div class="screen-header">
+        <h1 class="screen-title">¿Qué es la Comunicación?</h1>
+        <p class="screen-subtitle">Definición y componentes básicos</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Definición</div>
+        <div class="box-content">
+          La comunicación es un proceso dinámico y complejo mediante el cual los seres vivos intercambian 
+          información, ideas, pensamientos, sentimientos y emociones. Es fundamental para la vida en sociedad 
+          y se produce a través de diversos canales y códigos.
+        </div>
+      </div>
+      
+      <!-- IMAGEN PARA PANTALLA 2 -->
+      <div class="image-container">
+        <img src="imagenes/que-es.jpg" alt="Modelo de comunicación esquemático">
+      </div>
+      <p class="image-caption">Modelo básico del proceso comunicativo</p>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Anterior
+        </button>
+        <button class="nav-btn" onclick="goto(3)">
+          Siguiente
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: TEMAS -->
+    <div class="screen" id="screen-3">
+      <div class="screen-header">
+        <h1 class="screen-title">Elementos de la Comunicación</h1>
+        <p class="screen-subtitle">Los 7 componentes fundamentales</p>
+      </div>
+      
+      <div class="topics-grid">
+        <div class="topic-card" onclick="goto(101)">
+          <div class="topic-number">1</div>
+          <div class="topic-name">Emisor</div>
+          <div class="topic-desc">Quien inicia el mensaje y tiene la intención de comunicar</div>
+        </div>
+        
+        <div class="topic-card" onclick="goto(102)">
+          <div class="topic-number">2</div>
+          <div class="topic-name">Receptor</div>
+          <div class="topic-desc">Quien recibe e interpreta el mensaje enviado</div>
+        </div>
+        
+        <div class="topic-card" onclick="goto(103)">
+          <div class="topic-number">3</div>
+          <div class="topic-name">Mensaje</div>
+          <div class="topic-desc">Contenido, información o idea que se transmite</div>
+        </div>
+        
+        <div class="topic-card" onclick="goto(104)">
+          <div class="topic-number">4</div>
+          <div class="topic-name">Código</div>
+          <div class="topic-desc">Conjunto de signos y reglas para estructurar el mensaje</div>
+        </div>
+        
+        <div class="topic-card" onclick="goto(105)">
+          <div class="topic-number">5</div>
+          <div class="topic-name">Canal</div>
+          <div class="topic-desc">Medio físico por donde circula el mensaje</div>
+        </div>
+        
+        <div class="topic-card" onclick="goto(106)">
+          <div class="topic-number">6</div>
+          <div class="topic-name">Contexto</div>
+          <div class="topic-desc">Situación y circunstancias que rodean la comunicación</div>
+        </div>
+        
+        <div class="topic-card" onclick="goto(107)">
+          <div class="topic-number">7</div>
+          <div class="topic-name">Retroalimentación</div>
+          <div class="topic-desc">Respuesta del receptor que completa el proceso</div>
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Anterior
+        </button>
+        <button class="nav-btn" onclick="goto(4)">
+          Actividades
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- TEMA 1: EMISOR -->
+    <div class="screen" id="screen-101">
+      <div class="screen-header">
+        <h1 class="screen-title">Tema 1: Emisor</h1>
+        <p class="screen-subtitle">El origen del mensaje</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Definición</div>
+        <div class="box-content">
+          El emisor es la persona, grupo o entidad que inicia el proceso comunicativo. 
+          Es quien codifica el mensaje y lo transmite a través de un canal específico.
+        </div>
+      </div>
+      
+      <!-- IMAGEN PARA TEMA 1 -->
+      <div class="image-container">
+        <img src="imagenes/emisor.jpg" alt="Persona comunicando como emisor">
+      </div>
+      <p class="image-caption">El emisor es quien inicia la comunicación</p>
+      
+      <div class="content-box example-box">
+        <div class="box-label">Ejemplo Práctico</div>
+        <div class="box-content">
+          <strong>Ejemplo:</strong> Un profesor explicando un tema en clase. El profesor es el emisor, 
+          ya que está transmitiendo información a sus estudiantes.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver a Temas
+        </button>
+      </div>
+    </div>
+
+    <!-- TEMA 2: RECEPTOR -->
+    <div class="screen" id="screen-102">
+      <div class="screen-header">
+        <h1 class="screen-title">Tema 2: Receptor</h1>
+        <p class="screen-subtitle">Quien recibe el mensaje</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Definición</div>
+        <div class="box-content">
+          El receptor es la persona o grupo que recibe e interpreta el mensaje enviado por el emisor. 
+          Su función es decodificar el mensaje para comprender su significado.
+        </div>
+      </div>
+      
+      <!-- IMAGEN PARA TEMA 2 -->
+      <div class="image-container">
+        <img src="imagenes/receptor.jpg" alt="Personas escuchando como receptores">
+      </div>
+      <p class="image-caption">El receptor interpreta el mensaje recibido</p>
+      
+      <div class="content-box example-box">
+        <div class="box-label">Ejemplo Práctico</div>
+        <div class="box-content">
+          <strong>Ejemplo:</strong> Los estudiantes en un aula que escuchan al profesor. 
+          Los estudiantes son los receptores del mensaje.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver a Temas
+        </button>
+      </div>
+    </div>
+
+    <!-- TEMA 3: MENSAJE -->
+    <div class="screen" id="screen-103">
+      <div class="screen-header">
+        <h1 class="screen-title">Tema 3: Mensaje</h1>
+        <p class="screen-subtitle">El contenido comunicado</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Definición</div>
+        <div class="box-content">
+          El mensaje es el contenido, información o idea que se transmite del emisor al receptor. 
+          Puede ser verbal, no verbal, escrito o visual.
+        </div>
+      </div>
+      
+      <!-- IMAGEN PARA TEMA 3 -->
+      <div class="image-container">
+        <img src="imagenes/mensaje.jpg" alt="Contenido del mensaje comunicado">
+      </div>
+      <p class="image-caption">El mensaje contiene la información transmitida</p>
+      
+      <div class="content-box example-box">
+        <div class="box-label">Ejemplo Práctico</div>
+        <div class="box-content">
+          <strong>Ejemplo:</strong> La explicación sobre la teoría de la comunicación que da el profesor. 
+          Este contenido es el mensaje.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver a Temas
+        </button>
+      </div>
+    </div>
+
+    <!-- TEMA 4: CÓDIGO -->
+    <div class="screen" id="screen-104">
+      <div class="screen-header">
+        <h1 class="screen-title">Tema 4: Código</h1>
+        <p class="screen-subtitle">El sistema de signos</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Definición</div>
+        <div class="box-content">
+          El código es el conjunto de signos y reglas que se utilizan para estructurar el mensaje. 
+          Debe ser compartido entre emisor y receptor para que la comunicación sea efectiva.
+        </div>
+      </div>
+      
+      <!-- IMAGEN PARA TEMA 4 -->
+      <div class="image-container">
+        <img src="imagenes/codigo.jpg" alt="Sistemas de signos y códigos">
+      </div>
+      <p class="image-caption">El código es el sistema compartido de signos</p>
+      
+      <div class="content-box example-box">
+        <div class="box-label">Ejemplo Práctico</div>
+        <div class="box-content">
+          <strong>Ejemplo:</strong> El idioma español que utiliza el profesor para explicar. 
+          También puede ser código morse, lenguaje de señas, o símbolos específicos.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver a Temas
+        </button>
+      </div>
+    </div>
+
+    <!-- TEMA 5: CANAL -->
+    <div class="screen" id="screen-105">
+      <div class="screen-header">
+        <h1 class="screen-title">Tema 5: Canal</h1>
+        <p class="screen-subtitle">El medio de transmisión</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Definición</div>
+        <div class="box-content">
+          El canal es el medio físico a través del cual se transmite el mensaje. 
+          Puede ser el aire (en comunicación oral), papel (en comunicación escrita), o medios digitales.
+        </div>
+      </div>
+      
+      <!-- IMAGEN PARA TEMA 5 -->
+      <div class="image-container">
+        <img src="imagenes/canal.jpg" alt="Medios y canales de comunicación">
+      </div>
+      <p class="image-caption">El canal es el medio por donde viaja el mensaje</p>
+      
+      <div class="content-box example-box">
+        <div class="box-label">Ejemplo Práctico</div>
+        <div class="box-content">
+          <strong>Ejemplo:</strong> El aire que transporta las ondas sonoras de la voz del profesor. 
+          También puede ser un correo electrónico, una llamada telefónica o una carta.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver a Temas
+        </button>
+      </div>
+    </div>
+
+    <!-- TEMA 6: CONTEXTO -->
+    <div class="screen" id="screen-106">
+      <div class="screen-header">
+        <h1 class="screen-title">Tema 6: Contexto</h1>
+        <p class="screen-subtitle">El entorno de la comunicación</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Definición</div>
+        <div class="box-content">
+          El contexto se refiere a la situación, entorno y circunstancias que rodean el acto comunicativo. 
+          Incluye factores culturales, sociales, temporales y espaciales.
+        </div>
+      </div>
+      
+      <!-- IMAGEN PARA TEMA 6 -->
+      <div class="image-container">
+        <img src="imagenes/contexto.jpg" alt="Diferentes contextos de comunicación">
+      </div>
+      <p class="image-caption">El contexto influye en la interpretación del mensaje</p>
+      
+      <div class="content-box example-box">
+        <div class="box-label">Ejemplo Práctico</div>
+        <div class="box-content">
+          <strong>Ejemplo:</strong> El aula de clases, la hora del día, la relación profesor-estudiante. 
+          Estos factores influyen en cómo se interpreta el mensaje.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver a Temas
+        </button>
+      </div>
+    </div>
+
+    <!-- TEMA 7: RETROALIMENTACIÓN -->
+    <div class="screen" id="screen-107">
+      <div class="screen-header">
+        <h1 class="screen-title">Tema 7: Retroalimentación</h1>
+        <p class="screen-subtitle">La respuesta del receptor</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Definición</div>
+        <div class="box-content">
+          La retroalimentación es la respuesta que da el receptor al mensaje recibido. 
+          Permite al emisor saber si el mensaje fue comprendido correctamente.
+        </div>
+      </div>
+      
+      <!-- IMAGEN PARA TEMA 7 -->
+      <div class="image-container">
+        <img src="imagenes/retroalimentacion.jpg" alt="Diálogo y retroalimentación en comunicación">
+      </div>
+      <p class="image-caption">La retroalimentación completa el ciclo comunicativo</p>
+      
+      <div class="content-box example-box">
+        <div class="box-label">Ejemplo Práctico</div>
+        <div class="box-content">
+          <strong>Ejemplo:</strong> Las preguntas que hacen los estudiantes al profesor después de la explicación. 
+          También puede ser un gesto de asentimiento o una mirada de comprensión.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver a Temas
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: ACTIVIDADES -->
+    <div class="screen" id="screen-4">
+      <div class="screen-header">
+        <h1 class="screen-title">Actividades Prácticas</h1>
+        <p class="screen-subtitle">Pon a prueba lo aprendido</p>
+      </div>
+      
+      <div class="activities-grid">
+        <div class="activity-card" onclick="goto(201)">
+          <div class="activity-icon">✓✗</div>
+          <div class="activity-title">Opción Múltiple</div>
+          <div class="activity-desc">Selecciona la respuesta correcta entre varias opciones</div>
+        </div>
+        
+        <div class="activity-card" onclick="goto(202)">
+          <div class="activity-icon">V/F</div>
+          <div class="activity-title">Verdadero o Falso</div>
+          <div class="activity-desc">Determina si las afirmaciones son correctas o no</div>
+        </div>
+        
+        <div class="activity-card" onclick="goto(203)">
+          <div class="activity-icon">⇄</div>
+          <div class="activity-title">Emparejar</div>
+          <div class="activity-desc">Relaciona conceptos con sus definiciones</div>
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Temas
+        </button>
+        <button class="nav-btn" onclick="goto(5)">
+          Resumen
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTIVIDAD 1: Opción Múltiple -->
+    <div class="screen" id="screen-201">
+      <div class="screen-header">
+        <h1 class="screen-title">Actividad 1</h1>
+        <p class="screen-subtitle">Opción Múltiple</p>
+      </div>
+      
+      <div class="question">
+        <p><strong>Pregunta:</strong> ¿Cuál de las siguientes opciones define correctamente el "canal" en el proceso de comunicación?</p>
+      </div>
+      
+      <div>
+        <div class="option" onclick="selectOption(this, 'a')">a) El medio físico por donde circula el mensaje</div>
+        <div class="option" onclick="selectOption(this, 'b')">b) La persona que envía el mensaje</div>
+        <div class="option" onclick="selectOption(this, 'c')">c) El significado del mensaje</div>
+        <div class="option" onclick="selectOption(this, 'd')">d) El contexto cultural de la comunicación</div>
+      </div>
+      
+      <div id="feedback1" class="feedback"></div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver
+        </button>
+        <button class="nav-btn" onclick="checkAnswer1()">
+          Comprobar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTIVIDAD 2: Verdadero o Falso -->
+    <div class="screen" id="screen-202">
+      <div class="screen-header">
+        <h1 class="screen-title">Actividad 2</h1>
+        <p class="screen-subtitle">Verdadero o Falso</p>
+      </div>
+      
+      <div class="question">
+        <p><strong>Afirmación:</strong> "La retroalimentación es siempre verbal y explícita."</p>
+      </div>
+      
+      <div class="true-false-container">
+        <div class="true-false-btn true-btn" onclick="selectTrueFalse('true', this)">Verdadero</div>
+        <div class="true-false-btn false-btn" onclick="selectTrueFalse('false', this)">Falso</div>
+      </div>
+      
+      <div id="feedback2" class="feedback"></div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver
+        </button>
+        <button class="nav-btn" onclick="checkAnswer2()">
+          Comprobar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ACTIVIDAD 3: Emparejar -->
+    <div class="screen" id="screen-203">
+      <div class="screen-header">
+        <h1 class="screen-title">Actividad 3</h1>
+        <p class="screen-subtitle">Emparejar Conceptos</p>
+      </div>
+      
+      <div class="question">
+        <p><strong>Instrucciones:</strong> Arrastra cada concepto de la izquierda a su definición correcta en la derecha.</p>
+      </div>
+      
+      <div class="matching-container">
+        <div class="matching-left" id="dragItems">
+          <div class="match-item" draggable="true" data-id="1">Emisor</div>
+          <div class="match-item" draggable="true" data-id="2">Canal</div>
+          <div class="match-item" draggable="true" data-id="3">Código</div>
+          <div class="match-item" draggable="true" data-id="4">Retroalimentación</div>
+        </div>
+        
+        <div class="matching-right">
+          <div class="match-target" data-accept="1">Quien inicia la comunicación</div>
+          <div class="match-target" data-accept="2">Medio por donde viaja el mensaje</div>
+          <div class="match-target" data-accept="3">Sistema de signos compartido</div>
+          <div class="match-target" data-accept="4">Respuesta del receptor</div>
+        </div>
+      </div>
+      
+      <div id="feedback3" class="feedback"></div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Volver
+        </button>
+        <button class="nav-btn" onclick="checkAnswer3()">
+          Comprobar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 13l4 4L19 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button class="nav-btn secondary" onclick="resetMatching()">
+          Reiniciar
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: RESUMEN -->
+    <div class="screen" id="screen-5">
+      <div class="screen-header">
+        <h1 class="screen-title">Resumen</h1>
+        <p class="screen-subtitle">Lo esencial del proceso comunicativo</p>
+      </div>
+      
+      <!-- IMAGEN PARA RESUMEN -->
+      <div class="image-container">
+        <img src="imagenes/resumen.jpg" alt="Resumen de los elementos de comunicación">
+      </div>
+      <p class="image-caption">Los 7 elementos trabajan en conjunto para una comunicación efectiva</p>
+      
+      <div class="content-box">
+        <div class="box-label">Puntos Clave</div>
+        <div class="box-content">
+          <ul style="padding-left: 20px; margin-top: 10px;">
+            <li style="margin-bottom: 10px;">La comunicación es un proceso dinámico y bidireccional</li>
+            <li style="margin-bottom: 10px;">Requiere de siete elementos básicos para ser efectiva</li>
+            <li style="margin-bottom: 10px;">Cada elemento cumple una función específica e indispensable</li>
+            <li style="margin-bottom: 10px;">La retroalimentación asegura que el mensaje fue comprendido</li>
+            <li style="margin-bottom: 10px;">El contexto influye en la interpretación del mensaje</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Conclusión</div>
+        <div class="box-content">
+          Dominar los elementos de la comunicación nos permite expresarnos con claridad, 
+          comprender mejor a los demás y evitar malentendidos en nuestras interacciones 
+          cotidianas y profesionales.
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Actividades
+        </button>
+        <button class="nav-btn" onclick="goto(6)">
+          Bibliografía
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: BIBLIOGRAFÍA -->
+    <div class="screen" id="screen-6">
+      <div class="screen-header">
+        <h1 class="screen-title">Bibliografía</h1>
+        <p class="screen-subtitle">Fuentes de referencia académica</p>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Referencias en formato APA 7</div>
+        <div class="box-content">
+          <ol style="padding-left: 20px; margin-top: 10px;">
+            <li style="margin-bottom: 15px;">
+              <strong>Jakobson, R.</strong> (1960). Lingüística y poética. En T. A. Sebeok (Ed.), 
+              <em>Style in language</em> (pp. 350-377). MIT Press.
+            </li>
+            <li style="margin-bottom: 15px;">
+              <strong>Shannon, C. E., & Weaver, W.</strong> (1949). 
+              <em>The mathematical theory of communication</em>. University of Illinois Press.
+            </li>
+            <li style="margin-bottom: 15px;">
+              <strong>Berlo, D. K.</strong> (1960). 
+              <em>The process of communication: An introduction to theory and practice</em>. 
+              Holt, Rinehart and Winston.
+            </li>
+            <li style="margin-bottom: 15px;">
+              <strong>Watzlawick, P., Beavin, J. H., & Jackson, D. D.</strong> (1967). 
+              <em>Pragmatics of human communication: A study of interactional patterns, pathologies, and paradoxes</em>. 
+              W. W. Norton & Company.
+            </li>
+            <li style="margin-bottom: 15px;">
+              <strong>DeVito, J. A.</strong> (2019). 
+              <em>The interpersonal communication book</em> (15th ed.). Pearson Education.
+            </li>
+          </ol>
+        </div>
+      </div>
+      
+      <div class="content-box">
+        <div class="box-label">Recursos Adicionales</div>
+        <div class="box-content">
+          <ul style="padding-left: 20px; margin-top: 10px;">
+            <li style="margin-bottom: 10px;">Asociación Internacional de Comunicación (ICA)</li>
+            <li style="margin-bottom: 10px;">Journal of Communication (Revista académica)</li>
+            <li style="margin-bottom: 10px;">Manual de Estilo APA 7ma Edición</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(5)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Resumen
+        </button>
+        <button class="nav-btn" onclick="goto(7)">
+          Reflexión
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCREEN 7: REFLEXIÓN -->
+    <div class="screen" id="screen-7">
+      <div class="screen-header">
+        <h1 class="screen-title">Reflexión Personal</h1>
+        <p class="screen-subtitle">Aplicando lo aprendido</p>
+      </div>
+      
+      <div class="reflection-box">
+        <div class="reflection-icon">💭</div>
+        <h3 style="color: var(--primary); margin-bottom: 20px;">Espacio para tu reflexión</h3>
+        <div class="reflection-text">
+          Ahora que has explorado los elementos de la comunicación, tómate un momento para reflexionar:
+          <br><br>
+          ¿Cómo puedes aplicar estos conceptos en tu vida diaria? 
+          ¿Qué elemento crees que es más importante para una comunicación efectiva?
+          ¿Has identificado alguna barrera de comunicación que puedas superar con lo aprendido?
+        </div>
+        
+        <div class="content-box" style="margin-top: 30px; text-align: left;">
+          <div class="box-label">Escribe tu reflexión aquí:</div>
+          <textarea id="reflectionText" style="width: 100%; min-height: 150px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; font-size: 1rem; margin-top: 10px;" placeholder="Escribe tus pensamientos, aprendizajes o aplicaciones prácticas..."></textarea>
+        </div>
+        
+        <div class="reflection-prompt">
+          "La comunicación efectiva comienza con la comprensión de sus elementos fundamentales."
+        </div>
+      </div>
+      
+      <div class="navigation">
+        <button class="nav-btn secondary" onclick="goto(6)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M15 19l-7-7 7-7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Bibliografía
+        </button>
+        <button class="nav-btn" onclick="goto(1)">
+          Finalizar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Variables globales
+    let currentScreen = 1;
+    let selectedOption = null;
+    let selectedTrueFalse = null;
+    let progress = 0;
+    const totalScreens = 7;
+    
+    // Estado para emparejar
+    const matchingState = {
+      items: {},
+      targets: {}
+    };
+    
+    // Función de navegación
+    function goto(screenId) {
+      // Ocultar pantalla actual
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      
+      // Mostrar nueva pantalla
+      const newScreen = document.getElementById('screen-' + screenId);
+      if (newScreen) {
+        newScreen.classList.add('active');
+        currentScreen = screenId;
+        updateProgress();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        
+        // Inicializar drag and drop si estamos en la actividad de emparejar
+        if (screenId === 203) {
+          initMatchingActivity();
+        }
+      }
+    }
+    
+    // Actualizar progreso
+    function updateProgress() {
+      // Calcular progreso basado en pantallas visitadas
+      const visited = JSON.parse(localStorage.getItem('visitedScreens') || '[]');
+      if (!visited.includes(currentScreen)) {
+        visited.push(currentScreen);
+        localStorage.setItem('visitedScreens', JSON.stringify(visited));
+      }
+      
+      // Calcular actividades completadas
+      let completedActivities = 0;
+      if (localStorage.getItem('activity1_completed')) completedActivities++;
+      if (localStorage.getItem('activity2_completed')) completedActivities++;
+      if (localStorage.getItem('activity3_completed')) completedActivities++;
+      
+      progress = Math.min(((visited.length / totalScreens) * 50 + (completedActivities / 3) * 50), 100);
+      document.getElementById('progressFill').style.width = progress + '%';
+    }
+    
+    // Inicializar progreso al cargar
+    document.addEventListener('DOMContentLoaded', function() {
+      updateProgress();
+      
+      // Cargar reflexión guardada
+      const savedReflection = localStorage.getItem('reflection');
+      if (savedReflection && document.getElementById('reflectionText')) {
+        document.getElementById('reflectionText').value = savedReflection;
+      }
+      
+      // Inicializar actividades
+      initMatchingActivity();
+    });
+    
+    // ACTIVIDAD 1: Opción Múltiple
+    function selectOption(element, option) {
+      // Remover selección anterior
+      document.querySelectorAll('.option').forEach(opt => {
+        opt.classList.remove('selected');
+      });
+      
+      // Seleccionar nueva opción
+      element.classList.add('selected');
+      selectedOption = option;
+    }
+    
+    function checkAnswer1() {
+      const feedback = document.getElementById('feedback1');
+      
+      if (!selectedOption) {
+        feedback.textContent = 'Por favor, selecciona una opción.';
+        feedback.className = 'feedback incorrect';
+        feedback.style.display = 'block';
+        return;
+      }
+      
+      if (selectedOption === 'a') {
+        feedback.textContent = '¡Correcto! El canal es el medio físico por donde circula el mensaje.';
+        feedback.className = 'feedback correct';
+        localStorage.setItem('activity1_completed', 'true');
+        updateProgress();
+      } else {
+        feedback.textContent = 'Incorrecto. La opción correcta es: "El medio físico por donde circula el mensaje".';
+        feedback.className = 'feedback incorrect';
+      }
+      
+      feedback.style.display = 'block';
+    }
+    
+    // ACTIVIDAD 2: Verdadero o Falso
+    function selectTrueFalse(value, element) {
+      // Remover selección anterior
+      document.querySelectorAll('.true-false-btn').forEach(btn => {
+        btn.classList.remove('selected');
+      });
+      
+      // Seleccionar nueva opción
+      element.classList.add('selected');
+      selectedTrueFalse = value;
+    }
+    
+    function checkAnswer2() {
+      const feedback = document.getElementById('feedback2');
+      
+      if (!selectedTrueFalse) {
+        feedback.textContent = 'Por favor, selecciona una opción.';
+        feedback.className = 'feedback incorrect';
+        feedback.style.display = 'block';
+        return;
+      }
+      
+      if (selectedTrueFalse === 'false') {
+        feedback.textContent = '¡Correcto! La retroalimentación puede ser verbal o no verbal, explícita o implícita.';
+        feedback.className = 'feedback correct';
+        localStorage.setItem('activity2_completed', 'true');
+        updateProgress();
+      } else {
+        feedback.textContent = 'Incorrecto. La retroalimentación puede ser tanto verbal como no verbal, y no siempre es explícita.';
+        feedback.className = 'feedback incorrect';
+      }
+      
+      feedback.style.display = 'block';
+    }
+    
+    // ACTIVIDAD 3: Emparejar
+    function initMatchingActivity() {
+      const dragItems = document.querySelectorAll('.match-item');
+      const dropTargets = document.querySelectorAll('.match-target');
+      
+      // Limpiar estado anterior
+      dragItems.forEach(item => {
+        item.addEventListener('dragstart', handleDragStart);
+        item.setAttribute('draggable', 'true');
+      });
+      
+      dropTargets.forEach(target => {
+        target.addEventListener('dragover', handleDragOver);
+        target.addEventListener('dragleave', handleDragLeave);
+        target.addEventListener('drop', handleDrop);
+        target.innerHTML = target.getAttribute('data-original') || target.innerHTML;
+        target.classList.remove('dropped');
+      });
+    }
+    
+    function handleDragStart(e) {
+      e.dataTransfer.setData('text/plain', this.dataset.id);
+      this.style.opacity = '0.5';
+    }
+    
+    function handleDragOver(e) {
+      e.preventDefault();
+      this.style.backgroundColor = '#f0fff4';
+    }
+    
+    function handleDragLeave(e) {
+      this.style.backgroundColor = '';
+    }
+    
+    function handleDrop(e) {
+      e.preventDefault();
+      this.style.backgroundColor = '';
+      
+      const itemId = e.dataTransfer.getData('text/plain');
+      const draggedItem = document.querySelector(`.match-item[data-id="${itemId}"]`);
+      
+      if (draggedItem) {
+        // Guardar contenido original si es la primera vez
+        if (!this.getAttribute('data-original')) {
+          this.setAttribute('data-original', this.innerHTML);
+        }
+        
+        // Mostrar el elemento arrastrado
+        this.innerHTML = draggedItem.textContent;
+        this.classList.add('dropped');
+        
+        // Guardar en estado
+        matchingState.targets[this.dataset.accept] = itemId;
+        
+        // Ocultar el elemento arrastrado
+        draggedItem.style.display = 'none';
+      }
+    }
+    
+    function checkAnswer3() {
+      const feedback = document.getElementById('feedback3');
+      let correct = true;
+      
+      // Verificar cada target
+      const expectedPairs = {
+        '1': '1', // Emisor -> Quien inicia
+        '2': '2', // Canal -> Medio
+        '3': '3', // Código -> Sistema
+        '4': '4'  // Retroalimentación -> Respuesta
+      };
+      
+      for (const [targetId, expectedItemId] of Object.entries(expectedPairs)) {
+        if (matchingState.targets[targetId] !== expectedItemId) {
+          correct = false;
+          break;
+        }
+      }
+      
+      if (correct) {
+        feedback.textContent = '¡Excelente! Has emparejado todos los conceptos correctamente.';
+        feedback.className = 'feedback correct';
+        localStorage.setItem('activity3_completed', 'true');
+        updateProgress();
+      } else {
+        feedback.textContent = 'Algunas parejas no son correctas. Verifica tus respuestas.';
+        feedback.className = 'feedback incorrect';
+      }
+      
+      feedback.style.display = 'block';
+    }
+    
+    function resetMatching() {
+      const dragItems = document.querySelectorAll('.match-item');
+      const dropTargets = document.querySelectorAll('.match-target');
+      
+      // Mostrar todos los elementos arrastrables
+      dragItems.forEach(item => {
+        item.style.display = 'block';
+        item.style.opacity = '1';
+      });
+      
+      // Restaurar targets a su estado original
+      dropTargets.forEach(target => {
+        const original = target.getAttribute('data-original');
+        if (original) {
+          target.innerHTML = original;
+        }
+        target.classList.remove('dropped');
+        target.style.backgroundColor = '';
+      });
+      
+      // Limpiar estado
+      matchingState.targets = {};
+      
+      // Ocultar feedback
+      const feedback = document.getElementById('feedback3');
+      feedback.style.display = 'none';
+    }
+    
+    // Guardar reflexión
+    const reflectionTextarea = document.getElementById('reflectionText');
+    if (reflectionTextarea) {
+      reflectionTextarea.addEventListener('input', function() {
+        localStorage.setItem('reflection', this.value);
+      });
+    }
+    
+    // Navegación con teclado
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') {
+        if (currentScreen > 1) goto(currentScreen - 1);
+      } else if (e.key === 'ArrowRight') {
+        if (currentScreen < 7) goto(currentScreen + 1);
+      }
+    });
+  </script>
+</body>
+</html>
